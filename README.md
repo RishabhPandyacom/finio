@@ -6,6 +6,8 @@
 
 **Private money, understood.** Spending, investments and the world’s markets in one place, in any currency. Drop in a bank statement or a broker export and Finio sorts it, values your portfolio at live prices, forecasts your cash and tells you what is safe to spend. No account, no bank login, and your data never leaves your device.
 
+**[Live demo: finio-gold.vercel.app](https://finio-gold.vercel.app)**
+
 ![Finio landing page](docs/landing.png)
 
 </div>

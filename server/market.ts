@@ -37,6 +37,8 @@ export interface Series { symbol: string; range: string; t: number[]; c: number[
 export interface SymbolHit { symbol: string; name: string; kind: AssetKind; exchange: string }
 export interface NewsItem { id: string; title: string; publisher: string; url: string; time: number; image?: string; tickers: string[] }
 
+import { EXCHANGE } from '../src/lib/market/exchanges'
+
 const UA = 'Mozilla/5.0 (compatible; Finio/1.0)'
 const Y1 = 'https://query1.finance.yahoo.com'
 const Y2 = 'https://query2.finance.yahoo.com'
@@ -201,6 +203,22 @@ export async function quotes(symbols: string[]): Promise<Quote[]> {
   return parts.flat()
 }
 
+/**
+ * Business headlines for a market. Google News is the first choice, but it answers some datacentre traffic with a consent
+ * page instead of a feed; when that happens, fall back to Yahoo's news for the market's headline index.
+ */
+async function regionNews(region: string): Promise<NewsItem[]> {
+  try {
+    const items = parseRss(await getText(regionFeed(region), 300_000))
+    if (items.length) return items
+  } catch { /* fall through */ }
+  const idx = region === 'WORLD' ? ['^GSPC', '^FTSE', '^N225', '^HSI'] : [EXCHANGE[region]?.indices[0] ?? '^GSPC']
+  const lists = await Promise.all(idx.map(async (sym) => {
+    try { return parseSearch(JSON.parse(await getText(`${Y2}/v1/finance/search?q=${encodeURIComponent(sym)}&quotesCount=0&newsCount=8`, 300_000)) as SearchJson).news } catch { return [] as NewsItem[] }
+  }))
+  return lists.flat()
+}
+
 export async function handle(u: URL): Promise<Response> {
   try {
     switch (u.searchParams.get('fn')) {
@@ -229,7 +247,7 @@ export async function handle(u: URL): Promise<Response> {
         if (s === null) return bad('Pass up to 12 symbols.')
         const lists = await Promise.all([
           ...s.map(async (sym) => parseSearch(JSON.parse(await getText(`${Y2}/v1/finance/search?q=${encodeURIComponent(sym)}&quotesCount=0&newsCount=8`, 300_000)) as SearchJson).news.map((n) => ({ ...n, tickers: n.tickers.includes(sym) ? n.tickers : [sym, ...n.tickers] }))),
-          ...(s.length ? [] : [getText(regionFeed(NEWS_REGIONS.has(region) ? region : 'US'), 300_000).then(parseRss)]),
+          ...(s.length ? [] : [regionNews(NEWS_REGIONS.has(region) ? region : 'US')]),
         ].map((p) => p.catch(() => [] as NewsItem[])))
         const seen = new Set<string>()
         const news = lists.flat().filter((n) => { const k = n.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true }).sort((a, b) => b.time - a.time).slice(0, 60)
