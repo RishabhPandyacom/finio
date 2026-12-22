@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finio: private money, understood</title>
+    <meta name="description" content="Finio brings your spending, investments and the world's markets into one private place: budgets, cash forecasts, a live multi-currency portfolio, 24 stock exchanges, news and net worth. Any currency. Your data stays in your browser." />
+    <meta name="theme-color" content="#171721" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content="Finio: private money, understood" />
+    <meta property="og:description" content="Spending, investments and the world's markets in one private place, in any currency. Your data never leaves your device." />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      try {
+        var t = localStorage.getItem('finio-theme');
+        var dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

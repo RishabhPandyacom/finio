@@ -1,0 +1,13 @@
+
+Brokerage
+
+Run Date,Action,Symbol,Description,Type,Quantity,Price ($),Commission ($),Fees ($),Accrued Interest ($),Amount ($),Settlement Date
+12/01/2026,YOU BOUGHT VANGUARD S&P 500 ETF (VOO) (Cash),VOO,VANGUARD S&P 500 ETF,Cash,2,601.25,,,,-1202.50,12/03/2026
+11/03/2026,YOU BOUGHT VANGUARD S&P 500 ETF (VOO) (Cash),VOO,VANGUARD S&P 500 ETF,Cash,1.5,590.00,,0.02,,-885.02,11/05/2026
+09/30/2026,DIVIDEND RECEIVED VANGUARD S&P 500 ETF (VOO) (Cash),VOO,VANGUARD S&P 500 ETF,Cash,0,,,,,6.41,
+09/02/2026,YOU SOLD MICROSOFT CORP (MSFT) (Cash),MSFT,MICROSOFT CORP,Cash,-4,505.10,,0.05,,2020.35,09/04/2026
+08/12/2026,YOU BOUGHT MICROSOFT CORP (MSFT) (Cash),MSFT,MICROSOFT CORP,Cash,10,480.00,,,,-4800.00,08/14/2026
+07/01/2026,ELECTRONIC FUNDS TRANSFER RECEIVED (Cash),,No Description,Cash,0,,,,,5000.00,
+
+
+"The data and information in this spreadsheet is provided to you solely for your use and is not for distribution."

@@ -1,0 +1,80 @@
+/* Design tokens from DESIGN.md (Mercury), exported with getdesign.md.
+   Font substitute: Inter Variable stands in for arcadia / arcadiaDisplay (see DESIGN.md). */
+@theme {
+  /* Colors */
+  --color-primary: #5266eb;
+  --color-on-primary: #ffffff;
+  --color-periwinkle: #9cb4e8;
+  --color-canvas: #fbfcfd;
+  --color-surface: #ffffff;
+  --color-surface-tint: #fbfbff;
+  --color-lavender: #edecfb;
+  --color-night: #171721;
+  --color-night-raised: #1e1e2a;
+  --color-ink: #28253b;
+  --color-ink-secondary: #554e7b;
+  --color-on-dark: #ededf3;
+  --color-fog: #c3c3cc;
+  --color-slate: #70707d;
+
+  /* Font families */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+
+  /* Type scale */
+  --text-display: 52px;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.012em;
+  --text-display--font-weight: 480;
+  --text-stat: 60px;
+  --text-stat--line-height: 1.1;
+  --text-stat--letter-spacing: -0.01em;
+  --text-stat--font-weight: 480;
+  --text-heading-1: 42px;
+  --text-heading-1--line-height: 1.15;
+  --text-heading-1--letter-spacing: -0.006em;
+  --text-heading-1--font-weight: 480;
+  --text-heading-2: 28px;
+  --text-heading-2--line-height: 1.2;
+  --text-heading-2--letter-spacing: 0;
+  --text-heading-2--font-weight: 480;
+  --text-lead: 24px;
+  --text-lead--line-height: 1.25;
+  --text-lead--letter-spacing: 0;
+  --text-lead--font-weight: 480;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.45;
+  --text-body-lg--font-weight: 380;
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-ui: 15px;
+  --text-ui--line-height: 1.2;
+  --text-ui--font-weight: 440;
+  --text-ui-sm: 13.5px;
+  --text-ui-sm--line-height: 1.2;
+  --text-ui-sm--letter-spacing: 0.005em;
+  --text-ui-sm--font-weight: 440;
+  --text-eyebrow: 12.5px;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.08em;
+  --text-eyebrow--font-weight: 520;
+  --text-legal: 12px;
+  --text-legal--line-height: 1.45;
+  --text-legal--letter-spacing: 0.01em;
+  --text-legal--font-weight: 400;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 32px;
+  --radius-pill: 40px;
+
+  /* Section rhythm */
+  --spacing-section: 80px;
+  --spacing-section-lg: 128px;
+}

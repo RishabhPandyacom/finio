@@ -1,0 +1,5 @@
+ID,Timestamp,Transaction Type,Asset,Quantity Transacted,Price Currency,Price at Transaction,Subtotal,Total (inclusive of fees and/or spread),Fees and/or Spread,Notes
+6612a1,2026-11-20 14:03:11 UTC,Buy,BTC,0.0125,USD,$61200.00,$765.00,$776.48,$11.48,Bought 0.0125 BTC for $776.48 USD
+6612a2,2026-10-02 09:12:40 UTC,Buy,ETH,0.4,USD,$2450.00,$980.00,$994.70,$14.70,Bought 0.4 ETH for $994.70 USD
+6612a3,2026-12-05 18:30:02 UTC,Sell,BTC,0.005,USD,$66010.50,$330.05,$325.10,$4.95,Sold 0.005 BTC for $325.10 USD
+6612a4,2026-09-01 08:00:00 UTC,Send,BTC,0.001,USD,$58000.00,,,,Sent to wallet
